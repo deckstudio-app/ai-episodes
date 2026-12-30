@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حلقات الذكاء الاصطناعي بالعربي</title>
+<meta name="description" content="سلسلة حلقات عربية في الذكاء الاصطناعي: 11 قسم و104 حلقة و1040 سؤال، بإجابات مكتوبة وأوامر جاهزة للنسخ. مجانًا بالكامل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --card:#ffffff; --ink:#14213d; --ink-soft:#4a5670; --line:#e3ded3;
+  --brand:#0d6b63; --brand-dark:#084a45; --accent:#b45309; --ok:#0f766e; --shadow:0 1px 2px rgba(20,33,61,.06),0 8px 24px rgba(20,33,61,.06);
+  --radius:16px; --max:1080px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Tajawal","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%;
+}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 16px}
+header.top{background:linear-gradient(160deg,#0d6b63,#084a45);color:#fff;padding:14px 0 18px;box-shadow:var(--shadow)}
+.top-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:800;font-size:19px}
+.brand:hover{text-decoration:none}
+.brand .mark{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:17px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:500}
+.searchbar{display:flex;gap:8px;margin-top:14px}
+.searchbar input{
+  flex:1;min-width:0;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.96);color:var(--ink);
+  border-radius:12px;padding:12px 14px;font:inherit;font-size:16px
+}
+.searchbar input:focus{outline:3px solid rgba(255,255,255,.45);outline-offset:1px}
+.searchbar button{border:0;background:var(--accent);color:#fff;border-radius:12px;padding:0 18px;font:inherit;font-weight:700;cursor:pointer}
+main{padding:22px 0 40px;min-height:60vh}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+.hero h1{margin:0 0 8px;font-size:24px;line-height:1.35}
+.hero p{margin:0;color:var(--ink-soft)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:20px;color:var(--brand)}
+.stat span{font-size:12px;color:var(--ink-soft)}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.section-head h2{margin:0;font-size:20px}
+.section-head span{font-size:13px;color:var(--ink-soft)}
+.grid{display:grid;grid-template-columns:1fr;gap:12px}
+.card{
+  display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);color:inherit
+}
+.card:hover{text-decoration:none;border-color:#c9c1b2;transform:translateY(-1px)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--ink-soft);font-size:14.5px}
+.card .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.tag{font-size:12px;background:#eef3f2;color:var(--brand-dark);border-radius:999px;padding:3px 9px}
+.tag.warn{background:#fdf1e3;color:#8a4708}
+.tag.ok{background:#e8f5f1;color:#0b5c50}
+.ep-list{display:grid;grid-template-columns:1fr;gap:10px;padding:0;margin:0;list-style:none}
+.ep-item{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.ep-item a{display:flex;gap:12px;align-items:flex-start;padding:13px 14px;color:inherit}
+.ep-item a:hover{text-decoration:none;background:#fbfaf7;border-radius:14px}
+.num{flex:0 0 34px;height:34px;border-radius:10px;background:#eef3f2;color:var(--brand-dark);display:grid;place-items:center;font-weight:700;font-size:14px}
+.ep-item h4{margin:0;font-size:16.5px;font-weight:700}
+.ep-item small{color:var(--ink-soft);font-size:13px}
+.crumbs{font-size:13px;color:var(--ink-soft);margin-bottom:10px}
+.crumbs a{color:var(--brand)}
+.ep-title{margin:0 0 6px;font-size:23px;line-height:1.4}
+.ep-sub{margin:0 0 16px;color:var(--ink-soft);font-size:14.5px}
+.videobox{background:var(--card);border:1px dashed #cfc7b8;border-radius:var(--radius);padding:18px;text-align:center;color:var(--ink-soft);margin-bottom:18px}
+.videobox b{display:block;color:var(--ink);margin-bottom:4px}
+.ratio{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:var(--radius);overflow:hidden}
+.ratio iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.playbtn{margin-top:10px;border:0;background:var(--brand);color:#fff;border-radius:10px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.qlist{display:grid;gap:10px}
+details.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+details.q>summary{
+  cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;display:flex;gap:10px;align-items:flex-start;font-size:16.5px
+}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary .qnum{flex:0 0 26px;height:26px;border-radius:8px;background:#eef3f2;color:var(--brand-dark);display:grid;place-items:center;font-size:13px;font-weight:700}
+details.q[open]>summary{border-bottom:1px solid var(--line)}
+.answer{padding:14px 16px;color:#26314a}
+.answer.soon{color:#8a4708;background:#fdf7ee;display:flex;gap:8px;align-items:center;font-size:15px}
+.promptbox{margin:22px 0 0;background:#102a3a;color:#e8f1f2;border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.promptbox h3{margin:0 0 4px;font-size:16px;color:#fff}
+.promptbox p{margin:0 0 10px;font-size:13px;color:#a9c3c9}
+.promptbox pre{white-space:pre-wrap;word-wrap:break-word;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;margin:0 0 10px;font-family:inherit;font-size:15px;line-height:1.8}
+.copybtn{border:0;background:#e8b04b;color:#2a1c00;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer}
+.copybtn.done{background:#7bd1b8}
+.notice{background:#fff8e6;border:1px solid #f0dfb0;border-radius:12px;padding:12px 14px;font-size:14px;color:#6b4a06;margin:0 0 16px}
+.results{display:grid;gap:10px;margin-top:14px}
+.res-item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}
+.res-item a{color:inherit}
+.res-item b{display:block;margin-bottom:2px}
+.res-item small{color:var(--ink-soft);font-size:13px}
+mark{background:#ffe9a8;color:inherit;border-radius:4px;padding:0 2px}
+.empty{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--ink-soft)}
+footer.site{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--ink-soft);font-size:13.5px}
+footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.ver{font-weight:700;color:var(--brand-dark);background:#eef3f2;border-radius:999px;padding:3px 10px;font-size:12.5px}
+.backlink{display:inline-block;margin-bottom:12px;font-size:14px}
+.narrow{max-width:860px;margin:0 auto}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink-soft)}
+@media(min-width:700px){
+  body{font-size:17.5px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .hero h1{font-size:29px}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .ep-list{grid-template-columns:repeat(2,1fr)}
+  .ep-title{font-size:27px}
+}
+@media(min-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:28px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <a class="brand" href="#/"><span class="mark">AI</span><span>حلقات الذكاء الاصطناعي بالعربي</span></a>
+      <div class="top-actions"><span class="chip">مجاني 100%</span></div>
+    </div>
+    <form class="searchbar" id="searchForm" role="search">
+      <input id="q" type="search" placeholder="ابحث في الحلقات والأسئلة…" aria-label="بحث" autocomplete="off">
+      <button type="submit">بحث</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap" id="app" aria-live="polite">
+  <p class="empty">جارٍ تحميل المحتوى…</p>
+</main>
+
+<footer class="site">
+  <div class="wrap footrow">
+    <div>سلسلة عربية في الذكاء الاصطناعي — الشرح والأمثلة والأوامر من إعدادنا، ومجانية بالكامل.</div>
+    <div class="ver" id="ver">الإصدار 1.0.0</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var APP_VERSION = "1.0.0";
+  var DATA = null, byId = {}, bySection = {}, SEARCH_INDEX = [];
+
+  document.getElementById("ver").textContent = "الإصدار " + APP_VERSION;
+
+  function norm(s){
+    if(!s) return "";
+    return String(s)
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا")
+      .replace(/ى/g,"ي")
+      .replace(/ؤ/g,"و")
+      .replace(/ئ/g,"ي")
+      .replace(/ة/g,"ه")
+      .toLowerCase()
+      .replace(/[^\u0621-\u064Aa-z0-9\s]/g," ")
+      .replace(/\s+/g," ")
+      .trim();
+  }
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+
+  function buildIndex(){
+    SEARCH_INDEX = DATA.episodes.map(function(e){
+      var sec = byId.section[e.section] || {};
+      var text = [e.title_ar, e.title_en, sec.name_ar, e.questions.join(" "), e.answers.join(" ")].join(" \n ");
+      return {ep:e, n:norm(text), nTitle:norm(e.title_ar+" "+e.title_en)};
+    });
+  }
+
+  function sectionCard(s){
+    var answered = s.episodes.filter(function(e){return e.answers && e.answers.length;}).length;
+    return '<a class="card" href="#/section/'+s.id+'">'
+      + '<h3>'+esc(s.name_ar)+'</h3>'
+      + '<p>'+esc(s.desc_ar)+'</p>'
+      + '<div class="meta"><span class="tag">'+fmt(s.episodes.length)+' حلقة</span>'
+      + '<span class="tag">'+fmt(s.episodes.length*10)+' سؤال</span>'
+      + (answered? '<span class="tag ok">'+fmt(answered)+' بإجابات كاملة</span>' : '<span class="tag warn">الإجابات قريبًا</span>')
+      + '</div></a>';
+  }
+
+  function renderHome(){
+    var totalQ = DATA.episodes.reduce(function(a,e){return a+e.questions.length;},0);
+    var answeredEp = DATA.episodes.filter(function(e){return e.answers && e.answers.length;}).length;
+    var html = ''
+      + '<section class="hero">'
+      + '<h1>تعلّم الذكاء الاصطناعي بحلقات مرتبة، بالعربي</h1>'
+      + '<p>خريطة كاملة للسلسلة: 11 قسم و104 حلقة، كل حلقة مبنية على 10 أسئلة واضحة. الإجابات المكتوبة والأوامر الجاهزة للنسخ تُضاف قسمًا بقسم، والفيديوهات تُضاف حلقة بحلقة.</p>'
+      + '<div class="stats">'
+      + '<div class="stat"><b>'+fmt(DATA.sections.length)+'</b><span>قسم</span></div>'
+      + '<div class="stat"><b>'+fmt(DATA.episodes.length)+'</b><span>حلقة</span></div>'
+      + '<div class="stat"><b>'+fmt(totalQ)+'</b><span>سؤال</span></div>'
+      + '</div>'
+      + '<div class="pill-row"><span class="pill">'+fmt(answeredEp)+' حلقة بإجابات كاملة الآن</span><span class="pill">لا تسجيل ولا اشتراك</span><span class="pill">يعمل على الموبايل</span></div>'
+      + '</section>'
+      + '<div class="section-head"><h2>الأقسام</h2><span>ابدأ من أي قسم</span></div>'
+      + '<div class="grid">'+ DATA.sections.map(sectionCard).join("") +'</div>';
+    return html;
+  }
+
+  function renderSection(id){
+    var s = byId.section[id];
+    if(!s) return notFound();
+    var list = s.episodes.map(function(e){
+      var has = e.answers && e.answers.length;
+      return '<li class="ep-item"><a href="#/ep/'+e.id+'">'
+        + '<span class="num">'+e.id+'</span>'
+        + '<span><h4>'+esc(e.title_ar)+'</h4>'
+        + '<small>'+e.questions.length+' سؤال · '+(has?'إجابة كاملة':'الإجابة قريبًا')+'</small></span>'
+        + '</a></li>';
+    }).join("");
+    return ''
+      + '<div class="crumbs"><a href="#/">الرئيسية</a> / '+esc(s.name_ar)+'</div>'
+      + '<h1 class="ep-title">'+esc(s.name_ar)+'</h1>'
+      + '<p class="ep-sub">'+esc(s.desc_ar)+'</p>'
+      + '<ul class="ep-list">'+list+'</ul>';
+  }
+
+  function renderEpisode(id){
+    var e = byId.ep[id];
+    if(!e) return notFound();
+    var s = byId.section[e.section];
+    var hasAnswers = e.answers && e.answers.length;
+
+    var video;
+    if(e.video){
+      video = '<div class="ratio" data-video="'+esc(e.video)+'">'
+        + '<button class="playbtn" data-play="'+esc(e.video)+'">شغّل الحلقة</button></div>'
+        + '<p class="ep-sub" style="margin-top:8px">الفيديو يُحمّل عند الضغط فقط، عشان الصفحة تفضل سريعة.</p>';
+    } else {
+      video = '<div class="videobox"><b>فيديو الحلقة قريبًا</b>'
+        + '<span>الحلقات تُصوَّر وتُنشر بالتتابع. لحد ما ينزل فيديو الحلقة، الإجابة المكتوبة لكل سؤال موجودة تحت.</span></div>';
+    }
+
+    var qs = e.questions.map(function(q,i){
+      var a = e.answers[i];
+      var body = a
+        ? '<div class="answer">'+esc(a)+'</div>'
+        : '<div class="answer soon">الإجابة الكاملة قريبًا — الحلقة دي في خطة الكتابة بعد إكمال القسم الأول.</div>';
+      return '<details class="q"'+(i===0&&a?' open':'')+'>'
+        + '<summary><span class="qnum">'+(i+1)+'</span><span>'+esc(q)+'</span></summary>'
+        + body + '</details>';
+    }).join("");
+
+    var prompt = e.prompt ? '<section class="promptbox"><h3>أمر جاهز للنسخ</h3>'
+      + '<p>استخدمه في أي أداة ذكاء اصطناعي، وبدّل الأقواس ببياناتك.</p>'
+      + '<pre id="promptText">'+esc(e.prompt)+'</pre>'
+      + '<button class="copybtn" id="copyPrompt">انسخ الأمر</button></section>' : '';
+
+    return '<div class="narrow">'
+      + '<a class="backlink" href="#/section/'+s.id+'">→ رجوع إلى '+esc(s.name_ar)+'</a>'
+      + '<div class="crumbs">الحلقة '+e.id+' من '+DATA.episodes.length+' · '+esc(s.name_ar)+'</div>'
+      + '<h1 class="ep-title">'+esc(e.title_ar)+'</h1>'
+      + '<p class="ep-sub">'+e.questions.length+' سؤال'+(hasAnswers?' · إجابات كاملة':' · الإجابات قريبًا')+' · '+(e.video?'فيديو متاح':'الفيديو قريبًا')+'</p>'
+      + video
+      + (hasAnswers? '' : '<p class="notice">الأسئلة هنا هي خريطة الحلقة كاملة. الإجابات المكتوبة بتنزل قسمًا بقسم — القسم الأول جاهز بالكامل الآن.</p>')
+      + '<div class="qlist">'+qs+'</div>'
+      + prompt + '</div>';
+  }
+
+  function highlight(text, terms){
+    var out = esc(text);
+    if(!terms.length) return out;
+    terms.forEach(function(t){
+      if(t.length < 2) return;
+      try{
+        var re = new RegExp("("+t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+        out = out.replace(re,"<mark>$1</mark>");
+      }catch(err){}
+    });
+    return out;
+  }
+
+  function renderSearch(qRaw){
+    var q = norm(qRaw);
+    var terms = q.split(" ").filter(function(t){return t.length>1;});
+    var hits = [];
+    if(terms.length){
+      SEARCH_INDEX.forEach(function(row){
+        var score = 0;
+        terms.forEach(function(t){
+          if(row.nTitle.indexOf(t) > -1) score += 5;
+          var c = row.n.split(t).length - 1;
+          score += Math.min(c, 5);
+        });
+        if(score>0) hits.push({row:row, score:score});
+      });
+      hits.sort(function(a,b){ return b.score - a.score || a.row.ep.id - b.row.ep.id; });
+    }
+    var body;
+    if(!qRaw.trim()){
+      body = '<p class="empty">اكتب كلمة للبحث، مثل: prompting، صور، Excel، خصوصية.</p>';
+    } else if(!hits.length){
+      body = '<p class="empty">مفيش نتايج لكلمة «'+esc(qRaw)+'». جرّب كلمة أقصر أو بالإنجليزي.</p>';
+    } else {
+      body = '<p class="ep-sub">'+fmt(hits.length)+' نتيجة</p><div class="results">'
+        + hits.slice(0,40).map(function(h){
+            var e = h.row.ep, s = byId.section[e.section];
+            var qline = "";
+            for(var i=0;i<e.questions.length;i++){
+              if(terms.some(function(t){return norm(e.questions[i]).indexOf(t)>-1;})){ qline = e.questions[i]; break; }
+            }
+            return '<div class="res-item"><a href="#/ep/'+e.id+'"><b>'+highlight(e.title_ar,terms)+'</b>'
+              + '<small>'+esc(s.name_ar)+' · حلقة '+e.id+(e.answers.length?' · إجابة كاملة':' · الإجابة قريبًا')+'</small>'
+              + (qline? '<div style="margin-top:6px;font-size:14.5px">'+highlight(qline,terms)+'</div>':'')
+              + '</a></div>';
+          }).join("")
+        + '</div>';
+    }
+    return '<div class="crumbs"><a href="#/">الرئيسية</a> / بحث</div>'
+      + '<h1 class="ep-title">نتايج البحث</h1>'
+      + '<p class="ep-sub">«'+esc(qRaw)+'»</p>' + body;
+  }
+
+  function notFound(){
+    return '<div class="empty"><p>الصفحة غير موجودة.</p><p><a href="#/">ارجع للرئيسية</a></p></div>';
+  }
+
+  function route(){
+    var hash = location.hash.replace(/^#\/?/,"");
+    var parts = hash.split("/").filter(Boolean);
+    var view;
+    if(parts[0]==="section" && parts[1]) view = renderSection(parts[1]);
+    else if(parts[0]==="ep" && parts[1]) view = renderEpisode(parts[1]);
+    else if(parts[0]==="search") view = renderSearch(decodeURIComponent(parts[1]||""));
+    else view = renderHome();
+    document.getElementById("app").innerHTML = view;
+    window.scrollTo(0,0);
+    var input = document.getElementById("q");
+    if(parts[0]==="search") input.value = decodeURIComponent(parts[1]||"");
+    else input.value = "";
+    bindView();
+  }
+
+  function bindView(){
+    var cp = document.getElementById("copyPrompt");
+    if(cp){
+      cp.addEventListener("click", function(){
+        var t = document.getElementById("promptText").textContent;
+        var done = function(){ cp.textContent="تم النسخ ✓"; cp.classList.add("done");
+          setTimeout(function(){ cp.textContent="انسخ الأمر"; cp.classList.remove("done"); }, 1800); };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t,done); });
+        } else { fallbackCopy(t,done); }
+      });
+    }
+    var pb = document.querySelector("[data-play]");
+    if(pb){
+      pb.addEventListener("click", function(){
+        var id = pb.getAttribute("data-play");
+        var box = pb.parentNode;
+        box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&rel=0" title="حلقة" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen loading="lazy"></iframe>';
+        box.style.paddingTop = "56.25%";
+      });
+    }
+  }
+
+  function fallbackCopy(text, done){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.top="-1000px";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("searchForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var v = document.getElementById("q").value.trim();
+    location.hash = "#/search/" + encodeURIComponent(v);
+  });
+
+  window.addEventListener("hashchange", route);
+
+  fetch("episodes.json", {cache:"no-cache"})
+    .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .then(function(data){
+      DATA = data;
+      byId.section = {}; byId.ep = {};
+      DATA.sections.forEach(function(s){ s.episodes = []; byId.section[s.id] = s; });
+      DATA.episodes.forEach(function(e){
+        byId.ep[e.id] = e;
+        var s = byId.section[e.section];
+        if(s) s.episodes.push(e);
+      });
+      buildIndex();
+      route();
+    })
+    .catch(function(err){
+      document.getElementById("app").innerHTML = '<div class="empty"><p>تعذّر تحميل بيانات الحلقات.</p><p style="font-size:13px">'+esc(err.message)+'</p></div>';
+    });
+})();
+</script>
+</body>
+</html>
