@@ -106,6 +106,8 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
 .ver{font-weight:700;color:var(--brand-dark);background:#eef3f2;border-radius:999px;padding:3px 10px;font-size:12.5px}
 .backlink{display:inline-block;margin-bottom:12px;font-size:14px}
 .narrow{max-width:860px;margin:0 auto}
+ul.topics{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+ul.topics li{background:var(--card);border:1px solid var(--line);border-right:4px solid var(--brand);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);font-size:16px}
 .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
 .pill{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--ink-soft)}
 @media(min-width:700px){
@@ -179,8 +181,8 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
   function buildIndex(){
     SEARCH_INDEX = DATA.episodes.map(function(e){
       var sec = byId.section[e.section] || {};
-      var text = [e.title_ar, e.title_en, sec.name_ar, e.questions.join(" "), e.answers.join(" ")].join(" \n ");
-      return {ep:e, n:norm(text), nTitle:norm(e.title_ar+" "+e.title_en)};
+      var text = [e.title_ar, sec.name_ar, e.topics.join(" "), e.questions.join(" "), e.answers.join(" ")].join(" \n ");
+      return {ep:e, n:norm(text), nTitle:norm(e.title_ar)};
     });
   }
 
@@ -190,8 +192,7 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
       + '<h3>'+esc(s.name_ar)+'</h3>'
       + '<p>'+esc(s.desc_ar)+'</p>'
       + '<div class="meta"><span class="tag">'+fmt(s.episodes.length)+' حلقة</span>'
-      + '<span class="tag">'+fmt(s.episodes.length*10)+' سؤال</span>'
-      + (answered? '<span class="tag ok">'+fmt(answered)+' بإجابات كاملة</span>' : '<span class="tag warn">الإجابات قريبًا</span>')
+      + (answered? '<span class="tag ok">'+fmt(answered)+' بشرح كامل</span>' : '<span class="tag warn">الشرح قريبًا</span>')
       + '</div></a>';
   }
 
@@ -201,11 +202,11 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
     var html = ''
       + '<section class="hero">'
       + '<h1>تعلّم الذكاء الاصطناعي بحلقات مرتبة، بالعربي</h1>'
-      + '<p>خريطة كاملة للسلسلة: 11 قسم و104 حلقة، كل حلقة مبنية على 10 أسئلة واضحة. الإجابات المكتوبة والأوامر الجاهزة للنسخ تُضاف قسمًا بقسم، والفيديوهات تُضاف حلقة بحلقة.</p>'
+      + '<p>خريطة السلسلة كاملة: 11 قسم و104 حلقة، لكل حلقة محاورها وأسئلتها. القسم الأول منشور بشرح كامل وأوامر جاهزة للنسخ، والشرح ينزل قسمًا بقسم والفيديو حلقة بحلقة.</p>'
       + '<div class="stats">'
       + '<div class="stat"><b>'+fmt(DATA.sections.length)+'</b><span>قسم</span></div>'
       + '<div class="stat"><b>'+fmt(DATA.episodes.length)+'</b><span>حلقة</span></div>'
-      + '<div class="stat"><b>'+fmt(totalQ)+'</b><span>سؤال</span></div>'
+      + '<div class="stat"><b>'+fmt(answeredEp)+'</b><span>حلقة بشرح كامل</span></div>'
       + '</div>'
       + '<div class="pill-row"><span class="pill">'+fmt(answeredEp)+' حلقة بإجابات كاملة الآن</span><span class="pill">لا تسجيل ولا اشتراك</span><span class="pill">يعمل على الموبايل</span></div>'
       + '</section>'
@@ -222,7 +223,7 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
       return '<li class="ep-item"><a href="#/ep/'+e.id+'">'
         + '<span class="num">'+e.id+'</span>'
         + '<span><h4>'+esc(e.title_ar)+'</h4>'
-        + '<small>'+e.questions.length+' سؤال · '+(has?'إجابة كاملة':'الإجابة قريبًا')+'</small></span>'
+        + '<small>'+((e.answers&&e.answers.length)? e.questions.length+' سؤال بإجابة كاملة' : (e.topics.length? e.topics.length+' محور · الشرح قريبًا' : 'الشرح قريبًا'))+'</small></span>'
         + '</a></li>';
     }).join("");
     return ''
@@ -245,32 +246,41 @@ footer .footrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-
         + '<p class="ep-sub" style="margin-top:8px">الفيديو يُحمّل عند الضغط فقط، عشان الصفحة تفضل سريعة.</p>';
     } else {
       video = '<div class="videobox"><b>فيديو الحلقة قريبًا</b>'
-        + '<span>الحلقات تُصوَّر وتُنشر بالتتابع. لحد ما ينزل فيديو الحلقة، الإجابة المكتوبة لكل سؤال موجودة تحت.</span></div>';
+        + '<span>الحلقات تُصوَّر وتُنشر بالتتابع. لحد ما ينزل الفيديو، تقدر تقرا محاور الحلقة والشرح المتاح تحت.</span></div>';
     }
 
-    var qs = e.questions.map(function(q,i){
-      var a = e.answers[i];
-      var body = a
-        ? '<div class="answer">'+esc(a)+'</div>'
-        : '<div class="answer soon">الإجابة الكاملة قريبًا — الحلقة دي في خطة الكتابة بعد إكمال القسم الأول.</div>';
-      return '<details class="q"'+(i===0&&a?' open':'')+'>'
-        + '<summary><span class="qnum">'+(i+1)+'</span><span>'+esc(q)+'</span></summary>'
-        + body + '</details>';
-    }).join("");
+    var hasAnswers = e.answers && e.answers.length;
+    var body;
+    if(hasAnswers){
+      body = '<div class="qlist">' + e.questions.map(function(q,i){
+        var a = e.answers[i] || "";
+        return '<details class="q"'+(i===0?' open':'')+'>'
+          + '<summary><span class="qnum">'+(i+1)+'</span><span>'+esc(q)+'</span></summary>'
+          + '<div class="answer">'+esc(a)+'</div></details>';
+      }).join("") + '</div>';
+    } else {
+      body = '<p class="notice">الشرح المكتوب للحلقة دي لسه بينزل — ده محتواها المخطط: '
+        + e.topics.length + ' محاور هنغطيها بالتفصيل في الحلقة.</p>'
+        + '<ul class="topics">' + e.topics.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join("") + '</ul>';
+    }
 
     var prompt = e.prompt ? '<section class="promptbox"><h3>أمر جاهز للنسخ</h3>'
       + '<p>استخدمه في أي أداة ذكاء اصطناعي، وبدّل الأقواس ببياناتك.</p>'
       + '<pre id="promptText">'+esc(e.prompt)+'</pre>'
       + '<button class="copybtn" id="copyPrompt">انسخ الأمر</button></section>' : '';
 
+    var ready = '<div class="pill-row">'
+      + '<span class="pill">النص: '+(hasAnswers? 'منشور' : 'قريبًا')+'</span>'
+      + '<span class="pill">الفيديو: '+(e.video? 'متاح' : 'بانتظار التسجيل')+'</span></div>';
+
     return '<div class="narrow">'
       + '<a class="backlink" href="#/section/'+s.id+'">→ رجوع إلى '+esc(s.name_ar)+'</a>'
       + '<div class="crumbs">الحلقة '+e.id+' من '+DATA.episodes.length+' · '+esc(s.name_ar)+'</div>'
       + '<h1 class="ep-title">'+esc(e.title_ar)+'</h1>'
-      + '<p class="ep-sub">'+e.questions.length+' سؤال'+(hasAnswers?' · إجابات كاملة':' · الإجابات قريبًا')+' · '+(e.video?'فيديو متاح':'الفيديو قريبًا')+'</p>'
+      + ready
+      + '<div style="height:14px"></div>'
       + video
-      + (hasAnswers? '' : '<p class="notice">الأسئلة هنا هي خريطة الحلقة كاملة. الإجابات المكتوبة بتنزل قسمًا بقسم — القسم الأول جاهز بالكامل الآن.</p>')
-      + '<div class="qlist">'+qs+'</div>'
+      + body
       + prompt + '</div>';
   }
 
